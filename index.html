@@ -9,108 +9,159 @@
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="theme-color" content="#0F5257">
 <style>
-:root{--bg:#EAF6F4;--card:#fff;--ink:#1F2A33;--teal:#0F5257;--sun:#F5B83D;--coral:#EF6F5E;--ok:#2E9E6B;--mute:#5C6B73;--line:#CFE4E0}
-@media(prefers-color-scheme:dark){:root{--bg:#0E2A2C;--card:#16393C;--ink:#EAF6F4;--teal:#7FD6CF;--mute:#9FBCB9;--line:#2A5559}}
+:root{--bg:#EAF6F4;--card:#fff;--ink:#1F2A33;--teal:#0F5257;--sun:#F5B83D;--coral:#EF6F5E;--ok:#2E9E6B;--mute:#5C6B73;--line:#CFE4E0;--glow:#FFF4D6}
+@media(prefers-color-scheme:dark){:root{--bg:#0E2A2C;--card:#16393C;--ink:#EAF6F4;--teal:#7FD6CF;--mute:#9FBCB9;--line:#2A5559;--glow:#3b3416}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,"Geeza Pro",system-ui,sans-serif;font-size:18px;line-height:1.7;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:10px}
-header h1{margin:0;font-size:26px;color:var(--teal)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Segoe UI",Tahoma,system-ui,sans-serif;font-size:18px;line-height:1.7;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px}
+header h1{margin:0;font-size:24px;color:var(--teal)}
 .stars{background:var(--sun);color:#3a2a00;border-radius:999px;padding:2px 14px;font-weight:700}
-main{max-width:560px;margin:0 auto;padding:0 16px 40px}
+main{max-width:600px;margin:0 auto;padding:0 16px 40px}
 button,input,textarea{font:inherit;color:inherit}
-button{border:0;cursor:pointer;border-radius:16px;padding:12px 18px;background:var(--teal);color:#fff;font-weight:700;min-height:48px}
+button{border:0;cursor:pointer;border-radius:16px;padding:12px 16px;background:var(--teal);color:#fff;font-weight:700;min-height:48px}
 @media(prefers-color-scheme:dark){button{color:#06201f}}
 button.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
 button.ok{background:var(--ok);color:#fff}button.no{background:var(--coral);color:#fff}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
-.grid{display:grid;gap:12px}
-.deck{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 16px;text-align:right;color:var(--ink);width:100%}
-.deck .em{font-size:36px}.deck small{display:block;color:var(--mute);font-weight:400}
-.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
-.back{background:none;color:var(--teal);padding:6px 0;min-height:0}
-.flip{perspective:900px;margin:18px 0}
-.face{background:var(--card);border:3px solid var(--teal);border-radius:28px;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font-size:30px;font-weight:700;cursor:pointer;transition:transform .35s}
-.face.back-side{border-color:var(--sun);background:#FFF4D6;color:#3a2a00}
-.face.turn{transform:rotateY(180deg)}
-@media(prefers-reduced-motion:reduce){.face{transition:none}}
-.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
-.opt{width:100%;background:var(--card);color:var(--ink);border:3px solid var(--line);margin-top:10px;text-align:center;font-size:22px}
+.grid{display:grid;gap:10px}.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1}
+.tile{display:flex;align-items:center;gap:14px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 16px;text-align:right;color:var(--ink);width:100%;font-weight:700}
+.tile .em{font-size:34px}.tile small{display:block;color:var(--mute);font-weight:400;font-size:15px}
+.back{background:none;color:var(--teal);padding:4px 0;min-height:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:14px 16px;margin:10px 0}
+.life{background:var(--glow);border-color:var(--sun)}
+.fr{direction:ltr;text-align:left;unicode-bidi:plaintext}
+.q{font-size:22px;font-weight:700;margin:12px 0}
+.opt{width:100%;background:var(--card);color:var(--ink);border:3px solid var(--line);margin-top:8px;text-align:start;font-weight:600}
 .opt.good{background:var(--ok);color:#fff;border-color:var(--ok)}.opt.bad{background:var(--coral);color:#fff;border-color:var(--coral)}
-.q{font-size:28px;font-weight:700;text-align:center;margin:18px 0}
+.bar{height:10px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun)}
+.ch{display:grid;grid-template-columns:120px 1fr 44px;gap:8px;align-items:center;margin:8px 0;font-size:16px}
+.ch .t{height:16px;background:var(--line);border-radius:9px;overflow:hidden}.ch .t i{display:block;height:100%}
 input,textarea{width:100%;padding:12px;border-radius:14px;border:2px solid var(--line);background:var(--card);margin:6px 0}
-.item{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:14px;padding:8px 12px;margin-top:8px}
-.item div{flex:1}.item button{min-height:40px;padding:6px 12px}
-.big{text-align:center;font-size:56px}.center{text-align:center}.mute{color:var(--mute)}
+.big{text-align:center;font-size:54px}.c{text-align:center}.mute{color:var(--mute)}
+.badge{display:inline-block;background:var(--glow);border:2px solid var(--sun);border-radius:14px;padding:2px 10px;margin:3px}
+.av{font-size:34px}
 </style>
 </head>
 <body>
-<header><h1 id="t">مراجعتي</h1><span class="stars" id="st">⭐ 0</span></header>
+<header><h1>مراجعتي</h1><span class="stars" id="st"></span></header>
 <main id="app"></main>
 <script>
-const KEY='muraja3a-v1';
-const seed=()=>({stars:0,decks:[
-{id:'d1',name:'جدول الضرب',emoji:'✖️',cards:[[ '2 × 3','6'],['4 × 5','20'],['6 × 7','42'],['8 × 3','24'],['9 × 9','81'],['7 × 8','56']].map(c=>({q:c[0],a:c[1],box:0}))},
-{id:'d2',name:'الحروف العربية',emoji:'🔤',cards:[['حرف يشبه الهلال ويبدأ به «نور»','ن'],['أول حرف في «أسد»','أ'],['حرف نقطتان فوق في «تفاح»','ت'],['أول حرف في «بطة»','ب']].map(c=>({q:c[0],a:c[1],box:0}))},
-{id:'d3',name:'عواصم عربية',emoji:'🌍',cards:[['عاصمة المغرب','الرباط'],['عاصمة مصر','القاهرة'],['عاصمة السعودية','الرياض'],['عاصمة الأردن','عمّان']].map(c=>({q:c[0],a:c[1],box:0}))}]});
-let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
-if(!S||!S.decks)S=seed();
+/* ===== المحتوى: حزمة الدروس (يمكن استيراد حزم أخرى من وضع الولي) ===== */
+const SK={vocab:'المصطلحات',proto:'البروتوكول التجريبي',interp:'تأويل النتائج',raison:'الاستدلال'};
+const BASE=[
+{id:'svt',name:'علوم الحياة والأرض',fr:'SVT',emoji:'🧬',lessons:[{id:'amidon',title:"La digestion de l'amidon (هضم النشا)",
+summary:[
+"L'amidon (النشا) est une macromolécule (جزيء ضخم) formée de 200 à 300 molécules de glucose (الغلوكوز). C'est le sucre principal des aliments d'origine végétale (الأغذية النباتية).",
+"Dans la bouche, la salive (اللعاب) contient l'amylase salivaire (أميلاز اللعاب), une enzyme (إنزيم) : une protéine (بروتين) fabriquée par l'organisme qui accélère les réactions biochimiques.",
+"Expérience in vitro (في الأنبوب) : tube A témoin (أنبوب شاهد) = empois d'amidon (صمغ النشا) seul ; tube B = empois d'amidon + salive fraîche. Les deux tubes sont placés au bain-marie (حمّام مائي) à 37 °C.",
+"Résultat : en A rien ne change. En B l'eau iodée (ماء اليود) ne donne plus de couleur bleu-violette : l'amidon a disparu. La liqueur de Fehling (محلول فيلينغ) donne un précipité rouge brique : un sucre réducteur (سكر مُختزِل) est apparu.",
+"Conclusion : l'amylase salivaire simplifie l'amidon en maltose (المالتوز), puis la maltase le transforme en glucose, la molécule finale (simplification moléculaire : تبسيط جزيئي)."],
+vocab:[["enzyme","إنزيم"],["amidon","النشا"],["empois d'amidon","صمغ النشا"],["tube témoin","أنبوب شاهد"],["bain-marie","حمّام مائي"],["eau iodée","ماء اليود (كاشف النشا)"],["liqueur de Fehling","محلول فيلينغ (كاشف السكر المختزل)"],["sucre réducteur","سكر مُختزِل"],["précipité","راسب"],["amylase salivaire","أميلاز اللعاب"],["maltose","المالتوز (سكر ثنائي)"],["glucose","الغلوكوز"],["dialyseur","جهاز الديلزة (فصل الجزيئات حسب حجمها)"],["macromolécule","جزيء ضخم"]],
+q:[
+{q:"Que contient le tube A (الشاهد) ?",o:["Empois d'amidon seul","Empois d'amidon + salive","Salive seule","Eau iodée seule"],a:0,s:'proto',w:"Le témoin ne reçoit pas la salive : il sert de référence pour comparer."},
+{q:"À quelle température place-t-on les tubes au bain-marie ?",o:["20 °C","37 °C","60 °C","100 °C"],a:1,s:'proto',w:"37 °C est la température du corps humain, là où agit la salive."},
+{q:"L'eau iodée devient bleu-violette en présence de :",o:["glucose","amidon","maltose","salive"],a:1,s:'interp',w:"L'eau iodée est le réactif (كاشف) de l'amidon."},
+{q:"Un précipité rouge brique avec la liqueur de Fehling indique :",o:["de l'amidon","un sucre réducteur","une protéine","de l'eau"],a:1,s:'interp',w:"Fehling + chauffage : rouge brique = sucre réducteur présent."},
+{q:"Dans le tube B, après 15 min, l'eau iodée reste jaune. Cela signifie que :",o:["l'amidon a disparu","l'amidon a augmenté","la salive a disparu","rien n'a changé"],a:0,s:'interp',w:"Plus de bleu-violet = plus d'amidon."},
+{q:"Une enzyme (إنزيم) est :",o:["un sucre","une protéine qui accélère une réaction","un sel minéral","un organe"],a:1,s:'vocab',w:"Enzyme : protéine fabriquée par l'organisme, elle accélère les réactions biochimiques."},
+{q:"Pourquoi le tube A est-il indispensable ?",o:["Pour avoir plus de liquide","Pour prouver que le changement vient de la salive","Pour chauffer le tube B","Pour remplacer l'eau iodée"],a:1,s:'raison',w:"Sans témoin, on ne peut pas attribuer la transformation à la salive."},
+{q:"Quel est le produit final de la simplification de l'amidon ?",o:["maltose","glucose","saccharose","lactose"],a:1,s:'vocab',w:"Amidon → maltose (amylase) → glucose (maltase)."}],
+ex:{t:"Dans un tube C on met de l'empois d'amidon + salive bouillie (مغلية), puis on le place à 37 °C pendant 15 min. L'eau iodée donne une couleur bleu-violette. Que peut-on conclure sur l'enzyme ? (فسّر النتيجة)",
+sol:["Le test à l'eau iodée reste positif : l'amidon n'a pas disparu.","La salive bouillie n'a pas transformé l'amidon.","Donc la chaleur élevée a détruit l'enzyme (l'amylase).","Conclusion : une enzyme est fragile, elle agit seulement dans de bonnes conditions (température adaptée)."]},
+life:{t:"💡 في حياتك اليومية",x:["جرّب اليوم: امضغ قطعة خبز أو حبة أرز دقيقتين دون أن تبلعها. ستلاحظ أن طعمها صار حلواً! هذا أميلاز اللعاب (l'amylase salivaire) يحوّل النشا إلى سكر داخل فمك، أي نفس ما رأيته في الأنبوب B.","لهذا يُنصح بمضغ الطعام جيداً: هضم أفضل وطاقة تصل أسرع إلى دماغك وعضلاتك.","الإنزيمات تعمل حولنا: في مسحوق الغسيل الذي يزيل البقع، وفي العجين الذي يختمر، وفي الحليب الخالي من اللاكتوز، وفي الأدوية.","الفكرة الكبرى: العالِم يسأل، يجرّب، يقارن بشاهد، ثم يستنتج. هذه طريقة تفكير تنفعك في أي مجال، لا في الامتحان فقط."],
+ch:"🎯 تحدّي اليوم: اشرح لأحد أفراد أسرتك لماذا يصير الخبز حلواً عند المضغ، وبيّن له دور الأنبوب الشاهد."}}]},
+{id:'math',name:'الرياضيات',fr:'Maths',emoji:'📐',lessons:[]},
+{id:'phys',name:'الفيزياء',fr:'Physique-Chimie',emoji:'⚡',lessons:[]},
+{id:'fr',name:'اللغة الفرنسية',fr:'Français',emoji:'📖',lessons:[]},
+{id:'en',name:'Communication in English',fr:'English',emoji:'💬',lessons:[]}];
+const BADGES={first:['🔬','أول امتحان'],p80:['🎯','80% فأكثر'],perfect:['🏆','علامة كاملة'],insp:['💡','قارئ بُعد الحياة'],five:['🔥','5 امتحانات'],ex:['✏️','حلّ تمريناً']};
+
+/* ===== الحالة ===== */
+const KEY='muraja3a-v2';let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+if(!S||!S.students)S={students:[],pin:'',packs:[]};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const subs=()=>BASE.map(b=>{const x=S.packs.filter(p=>p.id===b.id).flatMap(p=>p.lessons||[]);return{...b,lessons:[...b.lessons,...x]}}).concat(S.packs.filter(p=>!BASE.some(b=>b.id===p.id)));
 const $=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const star=()=>document.getElementById('st').textContent='⭐ '+S.stars;
-let deck=null,q=[],cur=0,done=0,turned=false,total=0,score=0;
-const D=()=>S.decks.find(d=>d.id===deck);
+let me=null,sub=null,les=null,Q=[],qi=0,sc=0,mode='',opts=[],lock=0;
+const U=()=>S.students.find(x=>x.id===me);
+const LS=()=>subs().flatMap(s=>s.lessons.map(l=>({...l,sid:s.id})));
+const L=()=>LS().find(l=>l.id===les);
+const R=h=>{$.innerHTML=h;document.getElementById('st').textContent=U()?'⭐ '+U().stars:'';window.scrollTo(0,0)};
+const aw=k=>{const u=U();if(!u.b.includes(k)){u.b.push(k);return true}return false};
+const rec=(k,ok)=>{const u=U();u.sk[k]=u.sk[k]||{o:0,t:0};u.sk[k].t++;if(ok)u.sk[k].o++};
+const pct=(u,k)=>u.sk[k]&&u.sk[k].t?Math.round(u.sk[k].o/u.sk[k].t*100):null;
+const chart=u=>Object.keys(SK).map(k=>{const p=pct(u,k);return`<div class="ch"><span>${SK[k]}</span><span class="t"><i style="width:${p||0}%;background:${p==null?'transparent':p>=70?'var(--ok)':p>=50?'var(--sun)':'var(--coral)'}"></i></span><b>${p==null?'—':p+'%'}</b></div>`}).join('');
+const weak=u=>Object.keys(SK).filter(k=>pct(u,k)!=null&&pct(u,k)<60).sort((a,b)=>pct(u,a)-pct(u,b));
+const mk=u=>({id:'s'+Date.now()+Math.random().toString(36).slice(2,5),name:u.name,av:u.av,pin:u.pin||'',stars:0,b:[],sk:{},h:[]});
 
-function home(){deck=null;star();
-$.innerHTML=`<div class="grid">${S.decks.map(d=>`<button class="deck" data-o="${d.id}"><span class="em">${d.emoji}</span><span><b>${esc(d.name)}</b><small>${d.cards.length} بطاقة</small></span></button>`).join('')}
-<button class="alt" id="nd">＋ مجموعة جديدة</button></div>`;
-$.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{deck=b.dataset.o;menu()});
-document.getElementById('nd').onclick=()=>{const n=prompt('اسم المجموعة؟');if(n&&n.trim()){S.decks.push({id:'d'+Date.now(),name:n.trim(),emoji:'📘',cards:[]});save();home()}}}
+/* ===== الشاشات ===== */
+const A={};
+$.onclick=e=>{const b=e.target.closest('[data-a]');if(b&&A[b.dataset.a])A[b.dataset.a](b.dataset.v)};
+function who(){me=null;R(`<div class="c"><div class="big">🌟</div><h2>من سيراجع الآن؟</h2></div><div class="grid">${S.students.map(u=>`<button class="tile" data-a="pick" data-v="${u.id}"><span class="av">${u.av}</span><span>${esc(u.name)}<small>⭐ ${u.stars}</small></span></button>`).join('')}
+<button class="alt" data-a="addst">＋ إضافة تلميذ</button><button class="alt" data-a="par">👨‍👩‍👧 وضع الولي</button></div>`)}
+A.addst=()=>{const n=prompt('اسم التلميذ؟');if(!n||!n.trim())return;const av=['🦊','🐼','🦁','🐯','🐬','🦉'][S.students.length%6];const pin=prompt('رمز سري من 4 أرقام (اتركه فارغاً لعدم وضع رمز)')||'';S.students.push(mk({name:n.trim(),av,pin:pin.trim()}));save();who()};
+A.pick=id=>{const u=S.students.find(x=>x.id===id);if(u.pin&&prompt('الرمز السري؟')!==u.pin){alert('الرمز غير صحيح');return}me=id;home()};
+function home(){const u=U();R(`<h2>${u.av} مرحباً ${esc(u.name)}</h2><div class="grid">${subs().map(s=>`<button class="tile" data-a="sub" data-v="${s.id}"><span class="em">${s.emoji}</span><span>${s.name}<small>${s.fr} · ${s.lessons.length?s.lessons.length+' درس':'قريباً'}</small></span></button>`).join('')}
+<button class="tile" data-a="prof"><span class="em">📊</span><span>تقدّمي وجوائزي<small>نقاط القوة والضعف</small></span></button>
+<button class="alt" data-a="who">تبديل التلميذ</button></div>`)}
+A.who=who;A.home=home;
+A.sub=id=>{sub=id;const s=subs().find(x=>x.id===id);R(`<button class="back" data-a="home">‹ رجوع</button><h2>${s.emoji} ${s.name}</h2>${s.lessons.length?`<div class="grid">${s.lessons.map(l=>`<button class="tile fr" data-a="les" data-v="${l.id}"><span>${esc(l.title)}</span></button>`).join('')}</div>`:`<div class="card c">لا توجد دروس بعد. أرسل صفحات الدرس إلى Claude ليحوّلها إلى حزمة، ثم استوردها من وضع الولي.</div>`}`)};
+A.les=id=>{les=id;const l=L();R(`<button class="back" data-a="sub" data-v="${sub}">‹ الدروس</button><h2 class="fr">${esc(l.title)}</h2><div class="grid">
+<button class="tile" data-a="sum"><span class="em">📖</span><span>الملخص<small>Résumé</small></span></button>
+<button class="tile" data-a="voc"><span class="em">🗂️</span><span>المصطلحات<small>Vocabulaire</small></span></button>
+<button class="tile" data-a="life"><span class="em">💡</span><span>في حياتك اليومية<small>لماذا أتعلم هذا؟</small></span></button>
+<button class="tile" data-a="ex"><span class="em">✏️</span><span>تمرين بحلّ<small>Exercice</small></span></button>
+<button class="tile" data-a="train"><span class="em">🎯</span><span>تدريب على الأسئلة<small>مع التصحيح الفوري</small></span></button>
+<button class="tile" data-a="exam"><span class="em">📝</span><span>امتحان وتنقيط<small>على 20</small></span></button></div>`)};
+const bk=`<button class="back" data-a="les" data-v="LID">‹ رجوع</button>`;
+const B=()=>bk.replace('LID',les);
+A.sum=()=>R(B()+`<h2>📖 الملخص</h2>${L().summary.map(p=>`<div class="card fr">${esc(p)}</div>`).join('')}`);
+A.voc=()=>R(B()+`<h2>🗂️ المصطلحات</h2>${L().vocab.map(v=>`<div class="card"><b class="fr">${esc(v[0])}</b> <span class="mute">(${esc(v[1])})</span></div>`).join('')}`);
+A.life=()=>{const l=L().life,u=U();const n=aw('insp');if(n)u.stars+=2;save();R(B()+`<h2>${l.t}</h2>${l.x.map(p=>`<div class="card life">${esc(p)}</div>`).join('')}<div class="card"><b>${esc(l.ch)}</b></div>${n?'<p class="c">🏅 جائزة جديدة: قارئ بُعد الحياة (+2 ⭐)</p>':''}`)};
+A.ex=()=>{const e=L().ex;R(B()+`<h2>✏️ تمرين</h2><div class="card fr">${esc(e.t)}</div><textarea id="ans" rows="4" placeholder="اكتب جوابك هنا..."></textarea><button data-a="sol" style="width:100%">أظهر الحل</button><div id="sl"></div>`)};
+A.sol=()=>{sl.innerHTML=`<div class="card life fr"><b>Solution (الحل) :</b><br>${L().ex.sol.map((s,i)=>`${i+1}. ${esc(s)}`).join('<br>')}</div><p class="c">هل كان جوابك قريباً من الحل؟</p><div class="row"><button class="ok" data-a="exok" data-v="1">نعم ✓</button><button class="no" data-a="exok" data-v="0">ليس بعد</button></div>`};
+A.exok=v=>{const u=U();rec('raison',v==='1');if(v==='1')u.stars+=3;aw('ex');save();R(B()+`<div class="big">${v==='1'?'👏':'💪'}</div><h3 class="c">${v==='1'?'أحسنت! +3 ⭐':'لا بأس، أعد قراءة الملخص وحاول مرة أخرى'}</h3>`)};
 
-function menu(){const d=D();
-$.innerHTML=`<button class="back" id="bk">‹ رجوع</button><h2>${d.emoji} ${esc(d.name)}</h2>
-<div class="row"><button id="rv" ${d.cards.length?'':'disabled'}>🃏 بطاقات المراجعة</button><button id="qz" ${d.cards.length>1?'':'disabled'}>🎯 اختبار قصير</button></div>
-<h3>البطاقات</h3>
-<input id="nq" placeholder="السؤال"><input id="na" placeholder="الجواب"><button id="ad" style="width:100%">أضف البطاقة</button>
-${d.cards.length?'':'<p class="mute center">لا توجد بطاقات بعد. أضف أول سؤال.</p>'}
-${d.cards.map((c,i)=>`<div class="item"><div>${esc(c.q)}<br><span class="mute">${esc(c.a)}</span></div><button class="alt" data-x="${i}" aria-label="حذف">🗑</button></div>`).join('')}
-<p class="center"><button class="alt" id="dd">حذف المجموعة</button></p>`;
-document.getElementById('bk').onclick=home;
-document.getElementById('rv').onclick=review;document.getElementById('qz').onclick=quiz;
-document.getElementById('ad').onclick=()=>{const a=nq.value.trim(),b=na.value.trim();if(a&&b){d.cards.push({q:a,a:b,box:0});save();menu()}else nq.focus()};
-$.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>{d.cards.splice(+b.dataset.x,1);save();menu()});
-document.getElementById('dd').onclick=()=>{if(confirm('حذف هذه المجموعة وكل بطاقاتها؟')){S.decks=S.decks.filter(x=>x!==d);save();home()}}}
+function start(m,pool){mode=m;Q=shuf(pool).slice(0,8);qi=0;sc=0;if(!Q.length){R(B()+'<p class="c">لا توجد أسئلة.</p>');return}ask()}
+A.train=()=>start('train',L().q);A.exam=()=>start('exam',L().q);
+A.rem=k=>{les=les||(LS()[0]||{}).id;start('train',LS().flatMap(l=>l.q).filter(q=>q.s===k))};
+function ask(){if(qi>=Q.length)return fin();const q=Q[qi];lock=0;opts=shuf(q.o.map((t,i)=>({t,ok:i===q.a})));
+R(`<div class="bar"><i style="width:${qi/Q.length*100}%"></i></div><p class="mute c">${mode==='exam'?'امتحان':'تدريب'} · ${qi+1}/${Q.length} · ${SK[q.s]}</p><div class="q fr">${esc(q.q)}</div>${opts.map((o,i)=>`<button class="opt fr" data-a="ans" data-v="${i}">${esc(o.t)}</button>`).join('')}<div id="fb"></div>`)}
+A.ans=i=>{if(lock)return;lock=1;i=+i;const q=Q[qi],ok=opts[i].ok,u=U();rec(q.s,ok);if(ok){sc++;u.stars++}save();
+const bs=$.querySelectorAll('.opt');bs.forEach((b,j)=>{if(opts[j].ok)b.classList.add('good')});if(!ok)bs[i].classList.add('bad');
+document.getElementById('st').textContent='⭐ '+u.stars;
+fb.innerHTML=`<div class="card life fr">${ok?'✓ Bravo ! ':'✗ '}${esc(q.w)}</div><button data-a="nx" style="width:100%">التالي</button>`};
+A.nx=()=>{qi++;ask()};
+function fin(){const u=U(),n=Q.length,g=Math.round(sc/n*200)/10;let nb=[];
+if(mode==='exam'){u.h.push({l:les,g,d:new Date().toLocaleDateString('ar')});if(aw('first'))nb.push('first');if(g>=16&&aw('p80'))nb.push('p80');if(sc===n&&aw('perfect'))nb.push('perfect');if(u.h.length>=5&&aw('five'))nb.push('five');u.stars+=Math.round(g/4)}
+save();const w=weak(u);
+R(`<div class="big">${g>=16?'🏆':g>=10?'👏':'💪'}</div><h2 class="c">${mode==='exam'?`علامتك ${g} / 20`:`أجبت عن ${sc} من ${n}`}</h2>
+${nb.map(k=>`<p class="c badge">${BADGES[k][0]} جائزة جديدة: ${BADGES[k][1]}</p>`).join('')}
+<div class="card"><b>نقاط القوة والضعف</b>${chart(u)}</div>
+${w.length?`<div class="card life">للتحسّن ركّز على: <b>${SK[w[0]]}</b><br><button data-a="rem" data-v="${w[0]}" style="margin-top:8px;width:100%">تمرين علاجي</button></div>`:''}
+<div class="row"><button data-a="${mode}">أعد المحاولة</button><button class="alt" data-a="les" data-v="${les}">رجوع للدرس</button></div>`)}
+A.prof=()=>{const u=U(),w=weak(u);R(`<button class="back" data-a="home">‹ رجوع</button><h2>${u.av} ${esc(u.name)} · ⭐ ${u.stars}</h2>
+<div class="card"><b>جوائزي</b><br>${u.b.length?u.b.map(k=>`<span class="badge">${BADGES[k][0]} ${BADGES[k][1]}</span>`).join(''):'<span class="mute">أنجز امتحاناً لتربح أول جائزة</span>'}</div>
+<div class="card"><b>نقاط القوة والضعف</b>${chart(u)}</div>
+${w.length?`<div class="card life">أولوية المراجعة: <b>${SK[w[0]]}</b><br><button data-a="rem" data-v="${w[0]}" style="margin-top:8px;width:100%">تمرين علاجي</button></div>`:''}
+<div class="card"><b>آخر الامتحانات</b>${u.h.slice(-5).reverse().map(x=>`<div class="ch" style="grid-template-columns:1fr auto"><span>${x.d}</span><b>${x.g}/20</b></div>`).join('')||'<br><span class="mute">لا توجد امتحانات بعد</span>'}</div>`)};
 
-function review(){const d=D();q=shuf(d.cards).sort((a,b)=>a.box-b.box);total=q.length;done=0;turned=false;card()}
-function card(){const d=D();
-if(!q.length){$.innerHTML=`<div class="big">🎉</div><h2 class="center">أحسنت! أنهيت المراجعة</h2><div class="row"><button id="ag">راجع مرة أخرى</button><button class="alt" id="bk">رجوع</button></div>`;ag.onclick=review;bk.onclick=menu;return}
-const c=q[0];
-$.innerHTML=`<button class="back" id="bk">‹ رجوع</button><div class="bar"><i style="width:${done/total*100}%"></i></div>
-<div class="flip"><div class="face ${turned?'back-side':''}" id="f" role="button" tabindex="0">${esc(turned?c.a:c.q)}</div></div>
-${turned?`<div class="row"><button class="no" id="n">ما زلت أتعلمها</button><button class="ok" id="y">عرفتها ✓</button></div>`:`<button id="sh" style="width:100%">أظهر الجواب</button>`}`;
-bk.onclick=menu;
-const flip=()=>{turned=true;card()};
-if(!turned){f.onclick=flip;sh.onclick=flip;f.onkeydown=e=>{if(e.key==='Enter'||e.key===' ')flip()}}
-else{y.onclick=()=>{c.box=Math.min(3,c.box+1);S.stars++;save();star();q.shift();done++;turned=false;card()};
-n.onclick=()=>{c.box=0;save();q.push(q.shift());turned=false;card()}}}
+/* ===== وضع الولي ===== */
+A.par=()=>{if(!S.pin){const p=prompt('اختر رمزاً سرياً للولي (4 أرقام)');if(!p)return;S.pin=p.trim();save()}else if(prompt('رمز الولي؟')!==S.pin){alert('الرمز غير صحيح');return}parent()};
+function parent(){R(`<button class="back" data-a="who">‹ رجوع</button><h2>👨‍👩‍👧 لوحة الولي</h2>
+${S.students.map(u=>{const w=weak(u),av=u.h.length?(u.h.reduce((a,x)=>a+x.g,0)/u.h.length).toFixed(1):'—';return`<div class="card"><b>${u.av} ${esc(u.name)}</b> · ⭐ ${u.stars} · معدل الامتحانات: ${av}/20${chart(u)}${w.length?`<p class="mute">يحتاج دعماً في: <b>${w.map(k=>SK[k]).join('، ')}</b></p>`:''}<button class="alt" data-a="del" data-v="${u.id}">حذف</button></div>`}).join('')||'<p class="c mute">لا يوجد تلاميذ بعد.</p>'}
+<div class="grid"><button class="alt" data-a="addst2">＋ إضافة تلميذ</button><button class="alt" data-a="imp">⬇️ استيراد حزمة دروس</button><button class="alt" data-a="exp">💾 نسخة احتياطية</button><button class="alt" data-a="rst">♻️ استعادة نسخة</button></div><div id="bx"></div>`)}
+A.addst2=()=>{A.addst();parent()};
+A.del=id=>{if(confirm('حذف التلميذ ونتائجه؟')){S.students=S.students.filter(x=>x.id!==id);save();parent()}};
+A.imp=()=>{bx.innerHTML=`<textarea id="tx" rows="6" placeholder="الصق هنا حزمة الدروس (JSON) التي أعدّها لك Claude"></textarea><button data-a="doimp" style="width:100%">استيراد</button>`};
+A.doimp=()=>{try{const p=JSON.parse(tx.value);const arr=p.subjects||[p];arr.forEach(s=>{if(!s.id||!Array.isArray(s.lessons))throw 0;S.packs.push(s)});save();alert('تم الاستيراد');parent()}catch(e){alert('الحزمة غير صالحة')}};
+A.exp=()=>{bx.innerHTML=`<p class="mute">انسخ هذا النص واحفظه في مكان آمن:</p><textarea id="tx" rows="6" readonly>${esc(JSON.stringify(S))}</textarea>`;tx.select()};
+A.rst=()=>{bx.innerHTML=`<textarea id="tx" rows="6" placeholder="الصق النسخة الاحتياطية"></textarea><button data-a="dorst" style="width:100%">استعادة</button>`};
+A.dorst=()=>{try{const p=JSON.parse(tx.value);if(!p.students)throw 0;S=p;save();alert('تمت الاستعادة');parent()}catch(e){alert('النسخة غير صالحة')}};
 
-function quiz(){const d=D();q=shuf(d.cards).slice(0,8);total=q.length;cur=0;score=0;qn()}
-function qn(){const d=D();
-if(cur>=total){$.innerHTML=`<div class="big">${score===total?'🏆':'👏'}</div><h2 class="center">نتيجتك ${score} من ${total}</h2><div class="row"><button id="ag">اختبار جديد</button><button class="alt" id="bk">رجوع</button></div>`;ag.onclick=quiz;bk.onclick=menu;return}
-const c=q[cur];
-const wr=shuf([...new Set(d.cards.filter(x=>x.a!==c.a).map(x=>x.a))]).slice(0,3);
-const opts=shuf([c.a,...wr]);
-$.innerHTML=`<button class="back" id="bk">‹ رجوع</button><div class="bar"><i style="width:${cur/total*100}%"></i></div><div class="q">${esc(c.q)}</div>${opts.map((o,i)=>`<button class="opt" data-i="${i}">${esc(o)}</button>`).join('')}`;
-bk.onclick=menu;let lock=false;
-$.querySelectorAll('.opt').forEach((b,i)=>b.onclick=()=>{if(lock)return;lock=true;
-const right=opts[i]===c.a;b.classList.add(right?'good':'bad');
-if(!right)$.querySelectorAll('.opt').forEach((x,j)=>{if(opts[j]===c.a)x.classList.add('good')});
-if(right){score++;S.stars++;save();star()}
-setTimeout(()=>{cur++;qn()},right?700:1400)})}
-
-home();
+who();
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 </script>
 </body>
